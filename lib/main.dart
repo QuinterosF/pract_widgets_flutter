@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:widgets_app/screens/main_screen.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Widgets APP",
+      
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)
+      ),
+
+      home: MainScreen()
+    );
+  }
+}
