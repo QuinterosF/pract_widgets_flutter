@@ -16,21 +16,35 @@ class _ContainerScreenState extends State<ContainerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Container")),
+      appBar: AppBar(
+        title: Text("Container"),
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+      ),
 
       body: Column(
         children: [
           Expanded(
             child: Center(
               child: SizedBox(
-                child: Container(child: Center(child: Text("Container"))),
+                width: 150,
+                height: 150,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(child: Text("Container")),
+                ),
               ),
             ),
           ),
 
           Expanded(
             child: Container(
+              padding: EdgeInsets.all(20),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text("Ancho (Width): 150 px"),
                   Slider(
@@ -61,25 +75,30 @@ class _ContainerScreenState extends State<ContainerScreen> {
 
                   Text("Color:"),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       IconButton(
                         onPressed: () {},
                         icon: Icon(Icons.circle, size: 50),
+                        color: Colors.red,
                       ),
 
                       IconButton(
                         onPressed: () {},
                         icon: Icon(Icons.circle, size: 50),
+                        color: Colors.amber,
                       ),
 
                       IconButton(
                         onPressed: () {},
                         icon: Icon(Icons.circle, size: 50),
+                        color: Colors.green,
                       ),
 
                       IconButton(
                         onPressed: () {},
                         icon: Icon(Icons.circle, size: 50),
+                        color: Colors.blue,
                       ),
                     ],
                   ),
