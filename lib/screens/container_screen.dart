@@ -27,12 +27,12 @@ class _ContainerScreenState extends State<ContainerScreen> {
           Expanded(
             child: Center(
               child: SizedBox(
-                width: 150,
-                height: 150,
+                width: width,
+                height: height,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.amber,
-                    borderRadius: BorderRadius.circular(20),
+                    color: color,
+                    borderRadius: BorderRadius.circular(borderRadius),
                   ),
                   child: Center(child: Text("Container")),
                 ),
@@ -46,31 +46,43 @@ class _ContainerScreenState extends State<ContainerScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Ancho (Width): 150 px"),
+                  Text("Ancho (Width): ${width.toInt()} px"),
                   Slider(
-                    value: 150,
+                    value: width,
                     min: 0,
                     max: 250,
                     activeColor: Colors.blue,
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      setState(() {
+                        width = value;
+                      });
+                    },
                   ),
 
-                  Text("Alto (Height): 150 px"),
+                  Text("Alto (Height): ${height.toInt()} px"),
                   Slider(
-                    value: 150,
+                    value: height,
                     min: 0,
                     max: 250,
                     activeColor: Colors.blue,
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      setState(() {
+                        height = value;
+                      });
+                    },
                   ),
 
-                  Text("BorderRadius: 20 px"),
+                  Text("BorderRadius: ${borderRadius.toInt()} px"),
                   Slider(
-                    value: 20,
+                    value: borderRadius,
                     min: 0,
                     max: 150,
                     activeColor: Colors.blue,
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      setState(() {
+                        borderRadius = value;
+                      });
+                    },
                   ),
 
                   Text("Color:"),
@@ -78,25 +90,41 @@ class _ContainerScreenState extends State<ContainerScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          setState(() {
+                            color = Colors.red;
+                          });
+                        },
                         icon: Icon(Icons.circle, size: 50),
                         color: Colors.red,
                       ),
 
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          setState(() {
+                            color = Colors.amber;
+                          });
+                        },
                         icon: Icon(Icons.circle, size: 50),
                         color: Colors.amber,
                       ),
 
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          setState(() {
+                            color = Colors.green;
+                          });
+                        },
                         icon: Icon(Icons.circle, size: 50),
                         color: Colors.green,
                       ),
 
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          setState(() {
+                            color = Colors.blue;
+                          });
+                        },
                         icon: Icon(Icons.circle, size: 50),
                         color: Colors.blue,
                       ),
